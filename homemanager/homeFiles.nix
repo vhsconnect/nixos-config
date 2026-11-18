@@ -99,7 +99,6 @@ in
       text = ''
         node_modules
         yarn.lock
-        flake.lock
         package-lock.json
         Cargo.lock
         .envrc

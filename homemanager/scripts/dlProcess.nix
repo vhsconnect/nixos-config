@@ -17,15 +17,15 @@
       (let [opts (cli/parse-opts *command-line-args* {:spec cli-options})
 
             {:keys [file log-file error-file output-dir]} opts
-            contents (:out (sh (str "cat " file)) true)
+            contents (:out (sh (str "cat " file)))
             arr (s/split contents #"\n")
-            vpn-interfaces  (:out
-                             (sh [
-                             "${pkgs.bash}/bin/bash"
-                             "-c" 
-                             "${pkgs.wireguard-tools}/bin/wg show interfaces | wc -l"])
-                             true)]
-        (when (not (= "0" vpn-interfaces))
+            vpn-interfaces (s/trim
+                             (:out
+                              (sh [
+                              "${pkgs.bash}/bin/bash"
+                              "-c"
+                              "${pkgs.wireguard-tools}/bin/wg show interfaces | wc -l"])))]
+        (when (not= "0" vpn-interfaces)
           (doseq [x arr]
             (let [filename (str output-dir "/%(title)s.%(ext)s")
                   p (shell
@@ -36,8 +36,9 @@
                       " -x "
                       x))]
               (spit log-file (str (:out p) "\n") :append true)
-              (spit error-file (str (:error p) "\n") :append true)
-              (spit file "" :append false)))))
+              (spit error-file (str (:error p) "\n") :append true))
+            )
+          (spit file "")))
 
     '';
 
