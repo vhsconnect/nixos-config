@@ -10,6 +10,6 @@ in
   };
   modules = [
     ../piConfiguration.nix
-    inputs.bbrf.nixosModules.aarch64-linux.bbrf
+    inputs.bbrf.nixosModules.bbrf
   ];
 }

@@ -1,13 +1,12 @@
 {
   lib,
   config,
-  system,
   pkgs,
+  user,
   ...
 }:
 let
   cfg = config.services.bbrf-radio;
-  isLinux = !((system == "x86_64-darwin") || (system == "aarch64-darwin"));
 
   # CLI controlling the always-on radio via mpv's IPC socket (fish).
   radioCli = pkgs.writeScriptBin "radio" (
@@ -118,6 +117,21 @@ in
       description = "Always on radio";
     };
 
+    role = mkOption {
+      type = types.str;
+      description = "role: all, ingest or hub";
+    };
+
+    node = mkOption {
+      type = types.str;
+      description = "Can be either hub, ingest or ingest-<suffix>";
+    };
+
+    enableApiAccess = mkOption {
+      type = types.bool;
+      description = "Run the bandit server on this node";
+    };
+
     user = mkOption {
       type = types.str;
       default = "vhs";
@@ -133,7 +147,7 @@ in
   };
 
   config = lib.mkMerge [
-    (lib.optionalAttrs (isLinux) {
+    {
       networking.firewall.allowedTCPPorts =
         let
           ports = if cfg.withNginxProxy then [ 80 ] else [ ];
@@ -151,20 +165,79 @@ in
           };
         };
       };
-    })
+    }
     {
       services.bbrf = {
         enable = true;
         user = cfg.user;
         port = cfg.port;
-        faderValue = 25;
-        serveStaticSite = true;
-        staticSiteServedOn = 8040;
+        node = cfg.node;
+        role = cfg.role;
+        nodes = [
+          {
+            name = "ingest";
+            address = "192.168.50.178";
+          }
+          {
+            name = "hub";
+            address = "192.168.50.121";
+          }
+          {
+            name = "ingest-19";
+            address = "192.168.50.19";
+          }
+        ];
+        secrets = ./secrets;
+        settings = {
+          # components
+          BBRF_API = cfg.enableApiAccess;
+          BBRF_INGESTER = cfg.role != "hub";
+          LOG_LEVEL = "info";
 
+          # database
+          JOURNAL_MODE = "delete";
+          DB_POOL_SIZE = 5;
+          DB_CACHE_KB = 8000;
+
+          # api
+          ITEMS_PER_PAGE = 1000;
+          TRACKS_PER_PAGE = 200;
+          FADER_VALUE = 20;
+
+          # sync, ingest -> hub
+          SYNC_INTERVAL_HOURS = 24;
+
+          # ingester
+          FULL_SYNC_HOURS = 168;
+          PRUNE_HOURS = 24;
+          RETENTION_DAYS = 365;
+          REPORT_SECONDS = 10;
+          POLL_LIMIT = 1000;
+          CHANGES_POLL_MINUTES = 10;
+          CLICKS_POLL_MINUTES = 360;
+          WORK_SLOTS = 56;
+          EMPTY_MINUTES = 60;
+
+          TRACK_STRATEGY = "full-sweep";
+          TRACK_CYCLE_MINUTES = 1;
+          WAVE_DEADLINE_SECONDS = 60;
+          WAVE_MAX_STATIONS = 10000;
+          LOG_NETWORK_STATS = false;
+          SWEEP_CYCLE_MINUTES = 60;
+          SWEEP_RETRIES_PER_WAVE = 500;
+
+          # artist credits, resolved through MusicBrainz
+          ARTIST_RESOLVE_MINUTES = 10;
+          ARTIST_RESOLVE_BATCH = 300;
+
+          # external services
+          MUSICBRAINZ_BASE_URL = "https://musicbrainz.org/ws/2";
+          MUSICBRAINZ_INTERVAL_MS = 1200;
+        };
+        openFirewall = true;
       };
-      networking.firewall.allowedTCPPorts = [ 8040 ];
     }
-    (lib.optionalAttrs (isLinux) {
+    {
       users.users.${cfg.user}.linger = lib.mkDefault true;
 
       systemd.user.services = lib.listToAttrs (
@@ -175,6 +248,6 @@ in
       );
 
       environment.systemPackages = [ radioCli ];
-    })
+    }
   ];
 }

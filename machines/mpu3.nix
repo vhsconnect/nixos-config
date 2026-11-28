@@ -32,7 +32,8 @@ in
     ../configuration.nix
     ../systemConfiguration/docker.nix
     ../modules/radio/bbrf.nix
-    inputs.bbrf.nixosModules.x86_64-linux.bbrf
+    inputs.bbrf.nixosModules.bbrf
+    inputs.sops-nix.nixosModules.sops
     inputs.home-manager.nixosModules.home-manager
     bbrf
     {

@@ -12,15 +12,6 @@ in
   };
   modules = [
     ../darwinConfiguration.nix
-    ../modules/radio/bbrf.nix
-    {
-      services.bbrf-radio = {
-        enable = true;
-        withNginxProxy = false;
-        radioBroadcast = user.alwaysOnRadioStation;
-      };
-    }
-    inputs.bbrf.nixosModules.${builtins.currentSystem}.bbrf
     inputs.home-manager.darwinModules.home-manager
     {
       home-manager.useUserPackages = true;

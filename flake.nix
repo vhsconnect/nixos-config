@@ -12,7 +12,7 @@
     darwin.inputs.nixpkgs.follows = "darwinNixpkgs";
     # editor.url = "github:vhsconnect/nvim";
     basmati.url = "github:vhsconnect/basmati";
-    bbrf.url = "github:vhsconnect/bbrf-radio";
+    bbrf.url = "github:vhsconnect/bbrf-radio/multi-ingest";
     extra-container.url = "github:vhsconnect/extra-container";
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";

@@ -43,15 +43,16 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1788644600,
-        "narHash": "sha256-Yz+UVAOu6bj/O7xWISquOlvQxTwOIJCf65GJF+42LEI=",
+        "lastModified": 1795823967,
+        "narHash": "sha256-AZjDHpkl/2J485pBJgeDzmlfq2d3ghkqE4OwC5YIgBM=",
         "owner": "vhsconnect",
         "repo": "bbrf-radio",
-        "rev": "e4a5fe62081146f5a0546508247721cfbb16856a",
+        "rev": "c052a34e5e06cdb186a3aefa748a20235a6dd9ef",
         "type": "github"
       },
       "original": {
         "owner": "vhsconnect",
+        "ref": "multi-ingest",
         "repo": "bbrf-radio",
         "type": "github"
       }
@@ -259,11 +260,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1788431191,
-        "narHash": "sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA=",
+        "lastModified": 1793494649,
+        "narHash": "sha256-Thn0OE71NF80ZfOMGCgJvKtbCcnnz0fToT/qsvb/Gtc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9b9402b959a2276982ddd5ad3652a38b97f7c40b",
+        "rev": "d357a2b54f0b6dc4aeb4e993190a52cf151b6f24",
         "type": "github"
       },
       "original": {

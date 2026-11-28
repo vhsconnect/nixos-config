@@ -19,8 +19,12 @@ let
   bbrf = {
     services.bbrf-radio = {
       enable = true;
-      withNginxProxy = true;
+      withNginxProxy = false;
       radioBroadcast = user.alwaysOnRadioStation;
+      node = "ingest-19";
+      role = "ingest";
+      enableApiAccess = false;
+
     };
   };
   immich = import ../systemConfiguration/immich.nix;
@@ -110,8 +114,8 @@ in
       }
     )
     inputs.home-manager.nixosModules.home-manager
-    inputs.bbrf.nixosModules.${builtins.currentSystem}.bbrf
-    inputs.sops-nix.nixodModules.sops
+    inputs.bbrf.nixosModules.bbrf
+    inputs.sops-nix.nixosModules.sops
     {
       home-manager.useUserPackages = true;
       home-manager.useGlobalPkgs = false;

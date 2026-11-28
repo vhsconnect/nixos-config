@@ -74,9 +74,9 @@ in
       }
     )
 
-    inputs.bbrf.nixosModules.x86_64-linux.bbrf
+    inputs.bbrf.nixosModules.bbrf
     inputs.home-manager.nixosModules.home-manager
-    inputs.sops-nix.nixodModules.sops
+    inputs.sops-nix.nixosModules.sops
     {
       home-manager.useUserPackages = true;
       home-manager.useGlobalPkgs = false;
