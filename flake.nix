@@ -14,6 +14,8 @@
     basmati.url = "github:vhsconnect/basmati";
     bbrf.url = "github:vhsconnect/bbrf-radio";
     extra-container.url = "github:vhsconnect/extra-container";
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     alacritty_themes = {
       url = "github:alacritty/alacritty-theme";

@@ -111,6 +111,7 @@ in
     )
     inputs.home-manager.nixosModules.home-manager
     inputs.bbrf.nixosModules.${builtins.currentSystem}.bbrf
+    inputs.sops-nix.nixodModules.sops
     {
       home-manager.useUserPackages = true;
       home-manager.useGlobalPkgs = false;

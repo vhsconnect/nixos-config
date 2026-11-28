@@ -48,6 +48,7 @@ in
 
     )
     inputs.home-manager.nixosModules.home-manager
+    inputs.sops-nix.nixosModules.sops
     {
       home-manager.useUserPackages = true;
       home-manager.users.vhs = import ../homemanager/home.nix;
