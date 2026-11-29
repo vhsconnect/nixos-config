@@ -13,13 +13,13 @@
 #   radio status         show audible state and current station
 #   radio metadata       show current station and track title
 #   radio metadata --waybar  emit waybar custom-module JSON
-#   radio stations       list station names from bbrf favorites
-#   radio station NAME   crossfade to station NAME (looked up in bbrf favorites)
-#   radio next           crossfade to the next station in bbrf favorites
+#   radio stations       list station names from the favorites file
+#   radio station NAME   crossfade to station NAME (looked up in the favorites file)
+#   radio next           crossfade to the next station in the favorites file
 #                        that plays, skipping dead ones
 #   radio pick           browse stations with rofi and switch to the choice
 #
-# SOCKET, PORT, DEFAULT_STATION, CURL, JQ, SOCAT, SORT, PY, FLOCK, LN, MV and
+# SOCKET, FAVORITES, DEFAULT_STATION, JQ, SOCAT, SORT, PY, FLOCK, LN, MV and
 # SLEEP are prepended by bbrf.nix.
 
 set SELF (status filename)
@@ -133,13 +133,12 @@ function getTitle
 end
 
 function stations
-    $CURL -s "http://localhost:$PORT/favorites" | $JQ -r '.[].name'
+    $JQ -r '.[].name' $FAVORITES
 end
 
 function resolveStation
     set -l url (
-        $CURL -s "http://localhost:$PORT/favorites" |
-        $JQ -r --arg name "$argv[1]" '.[] | select(.name == $name) | .url'
+        $JQ -r --arg name "$argv[1]" '.[] | select(.name == $name) | .url' $FAVORITES
     )
     if test (count $url) -eq 0
         return 1
@@ -241,7 +240,7 @@ function switchStation
     echo "radio: now playing $name"
 end
 
-# bbrf favorites in order, rotated to start after the current station
+# favorites, in file order, rotated to start after the current station
 function stationsAfter
     set -l names (stations)
     set -l n (count $names)

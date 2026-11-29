@@ -13,9 +13,8 @@ let
       ''
         #! ${pkgs.fish}/bin/fish
         set -q SOCKET; or set SOCKET "$XDG_RUNTIME_DIR/radio.sock"
-        set PORT "${toString cfg.port}"
         set DEFAULT_STATION "${cfg.radioBroadcast}"
-        set CURL "${pkgs.curl}/bin/curl"
+        set FAVORITES "${cfg.favoritesFile}"
         set JQ "${pkgs.jq}/bin/jq"
         set SOCAT "${pkgs.socat}/bin/socat"
         set SORT "${pkgs.coreutils}/bin/sort"
@@ -53,21 +52,18 @@ let
       live="$XDG_RUNTIME_DIR/radio.sock"
       state="$XDG_RUNTIME_DIR/radio.station"
 
-      until ${pkgs.systemd}/bin/systemctl is-active --quiet bbrf.service; do
-        echo "Waiting for bbrf.service to become active..."
-        ${pkgs.coreutils}/bin/sleep 2
-      done
-
       ${lib.optionalString (deck == "a") ''
         [ -L "$live" ] || ${pkgs.coreutils}/bin/ln -sfn radio-a.sock "$live"
       ''}
 
       url=""
       if [ "$(${pkgs.coreutils}/bin/readlink "$live")" = "radio-${deck}.sock" ]; then
-        until favorites=$(${pkgs.curl}/bin/curl -sf http://localhost:${toString cfg.port}/favorites); do
-          echo "Waiting for bbrf endpoint..."
+        # read once, here: edits to the file apply on the next restart
+        until [ -r "${cfg.favoritesFile}" ]; do
+          echo "Waiting for favorites file ${cfg.favoritesFile}..."
           ${pkgs.coreutils}/bin/sleep 2
         done
+        favorites=$(${pkgs.coreutils}/bin/cat "${cfg.favoritesFile}")
 
         resolve() {
           ${pkgs.jq}/bin/jq -e -r --arg NAME "$1" 'first(.[] | select(.name == $NAME) | .url)' <<< "$favorites"
@@ -114,6 +110,18 @@ in
     radioBroadcast = mkOption {
       type = types.str;
       description = "Always on radio";
+    };
+
+    favoritesFile = mkOption {
+      type = types.str;
+      default = "$HOME/.config/radio/favorites.json";
+      example = "/etc/radio/favorites.json";
+      description = ''
+        JSON file holding the favorite stations: an array of
+        { stationuuid, url, name, countrycode, bitrate }, as bbrf's
+        GET /favorites returns. Read once when a deck starts (edits apply
+        on the next restart) and by each radio(1) invocation. $HOME is expanded.
+      '';
     };
 
     role = mkOption {
