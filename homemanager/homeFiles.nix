@@ -230,6 +230,20 @@ in
   };
 
   home.file = {
+    ".config/direnv/direnvrc" = {
+      enable = true;
+      text = ''
+          use_iets() {
+          local target="${"1:-."}"
+          # Run iets print-dev-env / build command to extract shell environment vars
+          echo "using iets -_-"
+          eval "$(iets print-dev-env "$target")"
+        }
+      '';
+    };
+  };
+
+  home.file = {
     "_sshagent-load" = {
       enable = true;
       text = ''

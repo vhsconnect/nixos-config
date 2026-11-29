@@ -67,6 +67,7 @@
     fd
     sd # find alternative
     lsof
+    tmux
     jq
     tree
     bat
