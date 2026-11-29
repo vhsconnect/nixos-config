@@ -1,9 +1,8 @@
-{
-  lib,
-  config,
-  pkgs,
-  user,
-  ...
+{ lib
+, config
+, pkgs
+, user
+, ...
 }:
 let
   cfg = config.services.bbrf-radio;
@@ -173,6 +172,8 @@ in
         port = cfg.port;
         node = cfg.node;
         role = cfg.role;
+        openFirewall = cfg.role != "ingest";
+        distribution.openFirewall = cfg.role == "hub";
         nodes = [
           {
             name = "ingest";
@@ -234,7 +235,6 @@ in
           MUSICBRAINZ_BASE_URL = "https://musicbrainz.org/ws/2";
           MUSICBRAINZ_INTERVAL_MS = 1200;
         };
-        openFirewall = true;
       };
     }
     {
