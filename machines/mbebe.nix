@@ -20,6 +20,9 @@ let
       enable = true;
       withNginxProxy = false;
       radioBroadcast = user.alwaysOnRadioStation;
+      node = "ingest";
+      role = "ingest";
+      enableApiAccess = false;
     };
   };
   homemanagerDesktopImports =
