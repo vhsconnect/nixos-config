@@ -25,7 +25,8 @@ p_tx=""
 # never let one read a half-written state file
 printf '%s %s %s\n' "$now" "$rx" "$tx" >"$S.tmp" && mv -f "$S.tmp" "$S"
 
-text="↓ -- ↑ --"
+text="↓ ○○○○○ ↑ ○○○○○"
+rates="↓ -- ↑ --"
 pct=0
 if
     [ -n "$last" ] && [ -n "$rx" ] &&
@@ -34,9 +35,14 @@ then
     # shellcheck disable=SC2016
     eval "$(awk -v n="$now" -v n0="$last" -v r="$rx" -v t="$tx" -v r0="$p_rx" -v t0="$p_tx" '
         function h(b) {
-            if (b >= 1048576) return sprintf("%.1fMB/s", b/1048576)
-            if (b >= 1024) return sprintf("%dKB/s", b/1024)
-            return sprintf("%dB/s", b)
+            return sprintf("%.2fMB/s", b/1048576)
+        }
+        # 5 fixed slots, one filled per whole MB/s - constant width keeps the bar still
+        function meter(b,    n, i, m) {
+            n = int(b / 1048576)
+            if (n > 5) n = 5
+            for (i = 1; i <= 5; i++) m = m (i <= n ? "●" : "○")
+            return m
         }
         BEGIN {
             dt = n - n0
@@ -45,7 +51,8 @@ then
             td = (t - t0) / dt
             if (rd < 0) rd = 0
             if (td < 0) td = 0
-            printf "text=\"↓ %s ↑ %s\"\n", h(rd), h(td)
+            printf "text=\"↓ %s ↑ %s\"\n", meter(rd), meter(td)
+            printf "rates=\"↓ %s ↑ %s\"\n", h(rd), h(td)
             printf "pct=%d\n", (rd + td) * 8 / 1000000
         }')"
 fi
@@ -69,6 +76,9 @@ else
     tooltip="nethogs exporter not running
 systemctl status nethogs-exporter"
 fi
+
+tooltip="$rates
+$tooltip"
 
 # jq -c: waybar parses module output per line - pretty multi-line JSON fails
 jq -c -n \

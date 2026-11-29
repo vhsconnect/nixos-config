@@ -244,6 +244,20 @@ let
         cd $wt
         or return 1
 
+        set -l install (printf '%s\n' \
+            'no installation' \
+            'npm i' \
+            'nix run nixpkgs#pnpm -- i' \
+            | fzf --header='Install dependencies?' --no-sort)
+        switch "$install"
+            case 'npm i'
+                npm i
+                or echo "pr-review: npm i failed, continuing" >&2
+            case 'nix run nixpkgs#pnpm -- i'
+                nix run nixpkgs#pnpm -- i
+                or echo "pr-review: pnpm i failed, continuing" >&2
+        end
+
         nvim . -c "Codeboomer LaunchReviewer"
     end
 

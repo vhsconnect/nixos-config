@@ -165,10 +165,13 @@ in
         CPUWeight = 25;
         IOSchedulingClass = "idle";
         # hardening: only what nethogs needs (raw capture + /proc of all users)
+        # DAC_READ_SEARCH: /proc/<pid>/fd is 0500 owned by the process user;
+        # without it every socket shows up unattributed as pid 0
         CapabilityBoundingSet = [
           "CAP_NET_RAW"
           "CAP_NET_ADMIN"
           "CAP_SYS_PTRACE"
+          "CAP_DAC_READ_SEARCH"
         ];
         NoNewPrivileges = true;
         PrivateTmp = true;

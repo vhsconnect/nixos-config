@@ -10,12 +10,12 @@
     darwinNixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
     darwin.url = "github:lnl7/nix-darwin/master";
     darwin.inputs.nixpkgs.follows = "darwinNixpkgs";
-    # editor.url = "github:vhsconnect/nvim";
     basmati.url = "github:vhsconnect/basmati";
     bbrf.url = "github:vhsconnect/bbrf-radio/multi-ingest";
     extra-container.url = "github:vhsconnect/extra-container";
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+    iets.url = "github:numtide/iets";
 
     alacritty_themes = {
       url = "github:alacritty/alacritty-theme";

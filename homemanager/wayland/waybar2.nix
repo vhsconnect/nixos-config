@@ -456,7 +456,7 @@ in
                   "modules-right": [
                       "custom/radio",
                       "custom/github",
-                      "custom/smartd",
+                      // "custom/smartd",
                       "custom/tailscale",
                       "network",
                       "custom/netmon",

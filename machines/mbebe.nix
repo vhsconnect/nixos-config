@@ -47,6 +47,7 @@ in
     ../configuration.nix
     ../modules/radio/bbrf.nix
     ../modules/githubNotify.nix
+    ../modules/nethogs.nix
     ../systemConfiguration/docker.nix
     #../systemConfiguration/printing.nix
     ../systemConfiguration/syncthing/syncthing.nix
@@ -71,6 +72,10 @@ in
           enable = true;
           user = "vhs";
         };
+        services.nethogs-exporter = {
+          enable = true;
+          refreshSeconds = 5;
+        };
 
         programs.thunderbird.enable = true;
         system.stateVersion = "20.09";
@@ -78,6 +83,7 @@ in
     )
 
     inputs.bbrf.nixosModules.bbrf
+    inputs.iets.nixosModules.default
     inputs.home-manager.nixosModules.home-manager
     inputs.sops-nix.nixosModules.sops
     {

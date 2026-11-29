@@ -44,7 +44,7 @@ local function fade(target, secs, curve, after)
         if target >= from then
             shape = function(t) return math.sin(t * math.pi / 2) end
         else
-            shape = function(t) return math.cos(t * math.pi / 2) end
+            shape = function(t) return 1 - math.cos(t * math.pi / 2) end
         end
     end
 
