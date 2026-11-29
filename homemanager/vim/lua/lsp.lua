@@ -1,11 +1,3 @@
-require("neodev").setup({
-  override = function(root_dir, library)
-      library.enabled = true
-      library.plugins = true
-  end,
-  lspconfig = true,
-  pathStrict = true
-})
 ---------------
 -- lsp config --
 ----------------
@@ -130,25 +122,6 @@ require'lspconfig'.jsonls.setup {
 require'lspconfig'.nil_ls.setup{}
 
 -- require'lspconfig'.nixd.setup{}
-----------------------
--- nvim-treesitter --
------------------------
-
-require'nvim-treesitter.configs'.setup {
-  highlight = {
-    enable = true,
-    additional_vim_regex_highlighting = false,
-  },
-  incremental_selection = {
-    enable = true,
-    keymaps = {
-      init_selection = "gnn",
-      node_incremental = "<leader>[",
-      scope_incremental = "gnm",
-      node_decremental = "<leader>]",
-    },
-  },
-}
 
 
 ----------------------

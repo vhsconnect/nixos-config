@@ -16,6 +16,18 @@ let
         #  ../systemConfiguration/niriDesktop.nix
       ];
   system = "x86_64-linux";
+  bbrf = {
+    services.bbrf-radio = {
+      enable = true;
+      withNginxProxy = true;
+      radioBroadcast = "none";
+      node = "hub";
+      role = "hub";
+      enableApiAccess = true;
+      port = 4882;
+
+    };
+  };
 in
 {
   inherit system;
@@ -26,6 +38,10 @@ in
     inherit otherHosts;
   };
   modules = [
+    inputs.home-manager.nixosModules.home-manager
+    inputs.sops-nix.nixosModules.sops
+    inputs.bbrf.nixosModules.bbrf
+
     ../configuration.nix
     ../systemConfiguration/syncthing/syncthing.nix
     ../systemConfiguration/anki.nix
@@ -33,6 +49,9 @@ in
     ../systemConfiguration/nosleep.nix
     ../systemConfiguration/gitDaemon.nix
     ../modules/icecast.nix
+
+    ../modules/radio/bbrf.nix
+    bbrf
 
     (
       { config, ... }:
@@ -47,8 +66,6 @@ in
       }
 
     )
-    inputs.home-manager.nixosModules.home-manager
-    inputs.sops-nix.nixosModules.sops
     {
       home-manager.useUserPackages = true;
       home-manager.users.vhs = import ../homemanager/home.nix;
