@@ -1,8 +1,9 @@
-{ lib
-, config
-, pkgs
-, user
-, ...
+{
+  lib,
+  config,
+  pkgs,
+  user,
+  ...
 }:
 let
   cfg = config.services.bbrf-radio;
@@ -114,7 +115,7 @@ in
 
     favoritesFile = mkOption {
       type = types.str;
-      default = "$HOME/.config/radio/favorites.json";
+      default = "/home/common/Folder/bbrf/favorites.json";
       example = "/etc/radio/favorites.json";
       description = ''
         JSON file holding the favorite stations: an array of
