@@ -116,28 +116,6 @@ in
 
   home.file = {
 
-    ".config/xkb/keymap/k400.xkb" = {
-      enable = true;
-
-      text = ''
-        xkb_keymap {
-        	xkb_keycodes  { include "evdev+aliases(qwerty)"	};
-        	xkb_types     { include "complete"	};
-        	xkb_compat    { include "complete"	};
-        	xkb_symbols   { 
-        		include "pc+us+inet(evdev)"
-            replace key <I171> { [ i, I ] };
-            replace key <I122> { [ 0 ] };
-            replace key <I172> { [ 7 ] };
-            replace key <I173> { [ 6 ] };
-            replace key <MUTE> { [ o, O ] }; 
-        	};
-        	xkb_geometry  { include "pc(pc105)"	};
-        };
-
-      '';
-    };
-
     ".config/sway/config" = {
       enable = true;
 
@@ -207,9 +185,6 @@ in
           client.focused_inactive ${theme.main} ${theme.main} ${theme.secondary} ${theme.secondary}
           client.unfocused        ${theme.main} ${theme.main} ${theme.secondary} ${theme.secondary}
           client.urgent           ${theme.secondary} ${theme.accent2} ${theme.accent2} ${theme.secondary}
-
-          # Special programs
-          bindsym $mod+apostrophe exec "${rc-rofi}/bin/rc-rofi"
 
 
           # startup applications

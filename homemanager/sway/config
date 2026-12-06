@@ -138,8 +138,6 @@ for_window [app_id="vault-term"] {
   move scratchpad
   move position center
 }
-
-bindsym $mod+equal [con_mark="vault_scratchpad"] scratchpad show; [con_mark="vault_scratchpad"] resize set 1200 800, move position center
 ### vault end ###
 
 default_border pixel 1
@@ -150,19 +148,8 @@ gaps outer 5
 
 
 # input
-
-
-input "1133:16420:Logitech_K400" {
-    xkb_layout us
-    xkb_file ~/.config/xkb/keymap/k400.xkb
-    xkb_variant altgr-intl
-    xkb_options ctrl:nocaps
-    repeat_delay 250
-    repeat_rate 30
-}
-
 input "20307:12336:Qwertykeys_qk100_ANSI_Keyboard" {
-    xkb_layout us
+    xkb_layout us,se
     xkb_variant altgr-intl
     xkb_options ctrl:nocaps
     repeat_delay 250
@@ -170,7 +157,7 @@ input "20307:12336:Qwertykeys_qk100_ANSI_Keyboard" {
 }
 
 input "type:keyboard" {
-    xkb_layout us
+    xkb_layout us,se
     xkb_variant altgr-intl
     xkb_options ctrl:nocaps
     repeat_delay 250
@@ -179,7 +166,7 @@ input "type:keyboard" {
 
 # kanata holds BTN_EXTRA (276) while the scroll key is down,
 input "1:1:kanata" {
-    xkb_layout us
+    xkb_layout us,se
     xkb_variant altgr-intl
     xkb_options ctrl:nocaps
     repeat_delay 250

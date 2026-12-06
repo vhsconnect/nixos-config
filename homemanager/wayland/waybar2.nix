@@ -78,6 +78,7 @@ let
           }
 
           #clock,
+          #language,
           #custom-weather,
           #custom-netmon,
           #battery,
@@ -131,6 +132,11 @@ let
 
 
           #clock {
+              background-color: ${background-module};
+              color: ${foreground};
+          }
+
+          #language {
               background-color: ${background-module};
               color: ${foreground};
           }
@@ -467,6 +473,7 @@ in
                       "battery",
                       "custom/weather",
                       "clock",
+                      "sway/language",
                       "tray"
                   ],
                   "custom/notification": {
@@ -536,6 +543,11 @@ in
                   "tray": {
                       "icon-size": 18,
                       "spacing": 10
+                  },
+                  "sway/language": {
+                      "format": "{flag}",
+                      "tooltip-format": "{long}\\nClick to switch layout",
+                      "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
                   },
                   "custom/tailscale": {
                       "exec": "${tailscale-check}/bin/tailscale-check",
