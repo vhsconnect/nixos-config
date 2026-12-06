@@ -23,19 +23,11 @@ with builtins;
       cron
       gnumake
       librespeed-cli
-      # prettyping
-      # protoc-gen-doc
       tldr
 
-      #haskell
-      cabal-install
-      cabal2nix
-
-      # nix
-      niv
-      nix-prefetch-git
+      # fornatters
       nixpkgs-fmt
-      devenv
+      prettier
 
       # rust
       cargo
@@ -43,14 +35,6 @@ with builtins;
 
       # files
       yazi
-
-      #python
-      pyright
-      pycritty
-
-      #ruby
-      # bundler
-      # bundix
 
       #bash
       shellcheck
@@ -71,39 +55,16 @@ with builtins;
       tree
       ripgrep
 
-      # nixos vm
-      nixos-shell
-      nix-tree
-
       #misc
       gh
 
-      # node packages
+      # language servers
       bash-language-server
+      pkgs.lua-language-server
       typescript-language-server
-      typescript # needed?
-      prettier
-      # vscode-langservers-extracted #broken
+      pkgs.nil
 
     ]
     ++ essential
-    ++ (map (f: nerd-fonts.${firstAttrName f}) fonts)
-    ++ (with pkgs.haskellPackages; [
-      floskell
-      ghc
-      ghcid
-      haskell-language-server
-      hlint
-      ormolu
-      stack
-    ])
-    ++ (with pkgs.python312Packages; [
-      virtualenv
-      pip
-    ])
-    ++ [
-      # additional language servers
-      pkgs.lua-language-server
-      pkgs.nil
-    ];
+    ++ (map (f: nerd-fonts.${firstAttrName f}) fonts);
 }

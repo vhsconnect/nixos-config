@@ -20,7 +20,7 @@
     nerd-fonts.hack
     # utils
     eza
-    silver-searcher
+    silver-searcher-ng
     fd
     lsof
     jq
@@ -63,7 +63,7 @@
     nerd-fonts.hack
     # utils
     eza
-    silver-searcher
+    silver-searcher-ng
     fd
     sd # find alternative
     lsof

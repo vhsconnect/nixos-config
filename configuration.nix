@@ -278,7 +278,7 @@ with pkgs;
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = false;
-    pinentryPackage = pkgs.pinentry-gtk2;
+    pinentryPackage = pkgs.pinentry-curses;
   };
 
   services.openssh.enable = user.enableSSH;

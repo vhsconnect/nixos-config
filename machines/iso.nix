@@ -104,7 +104,7 @@ in
           networkmanagerapplet
           coreutils
           nixpkgs-fmt
-          silver-searcher
+          silver-searcher-ng
           fd
           rofi
           (nerdfonts.override { fonts = [ "Hack" ]; })

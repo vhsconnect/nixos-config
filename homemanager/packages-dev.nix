@@ -8,7 +8,6 @@
     gleam
     erlang_28
     dart
-    android-studio
     sqlite
     duckdb
     prettier

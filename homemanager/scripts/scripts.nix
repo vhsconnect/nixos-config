@@ -176,6 +176,7 @@ let
   '';
   robl = pkgs.writeScriptBin "robl" (builtins.readFile ./robl);
   oneoff = pkgs.writeScriptBin "oneoff" (builtins.readFile ./oneoff.sh);
+  eshell = pkgs.writeScriptBin "eshell" (builtins.readFile ./eshell.bb);
   nixrun = pkgs.writeScriptBin "nixrun" (builtins.readFile ./nixrun.sh);
   rave-connect = pkgs.writeScriptBin "rave-connect" (builtins.readFile ./rave-connect.sh);
   downgrade-video = pkgs.writeScriptBin "downgrade-video" (builtins.readFile ./downgrade-video.sh);
@@ -492,6 +493,7 @@ in
     monitorsDisconnected
     robl
     oneoff
+    eshell
     nixrun
     rave-connect
     downgrade-video

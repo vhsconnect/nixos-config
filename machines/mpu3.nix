@@ -75,7 +75,7 @@ in
                 #packages
                 coreutils
                 nixpkgs-fmt
-                silver-searcher
+                silver-searcher-ng
                 fd
                 eza
                 nerd-fonts.hack
