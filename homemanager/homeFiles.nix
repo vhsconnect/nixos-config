@@ -100,7 +100,6 @@ in
         node_modules
         yarn.lock
         package-lock.json
-        Cargo.lock
         .envrc
         .lsp
         .direnv

@@ -16,6 +16,7 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
     iets.url = "github:numtide/iets";
+    y3m.url = "github:vhsconnect/y3m";
 
     alacritty_themes = {
       url = "github:alacritty/alacritty-theme";

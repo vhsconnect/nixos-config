@@ -266,6 +266,7 @@ with pkgs;
     git
     git-crypt
     inputs.basmati.packages.${stdenv.hostPlatform.system}.default
+    inputs.y3m.packages.${stdenv.hostPlatform.system}.default
   ];
 
   programs.ssh.askPassword = "${pkgs.x11_ssh_askpass}/libexec/x11-ssh-askpass";
