@@ -1,7 +1,27 @@
 { ... }:
+let
+  corneDevices = ''
+    "vhsconnect Corne"
+    "vhsconnect Corne Keyboard"
+  '';
+in
 {
   services.kanata = {
     enable = true;
+    # kanata can't map per device, so the corne gets its own instance that adds
+    # muhenkan to lalt; the default instance grabs its output and turns that into scroll
+    keyboards.corne = {
+      extraDefCfg = ''
+        linux-output-device-name kanata-corne
+        linux-dev-names-include (
+          ${corneDevices}
+        )
+      '';
+      config = ''
+        (defsrc lalt)
+        (deflayer base (multi lalt muhenkan))
+      '';
+    };
     keyboards.default = {
       # grab mice too so their motion and the emitted mfwd come from the same
       # "kanata" device, which sway's on_button_down scrolling requires.
@@ -18,6 +38,7 @@
           "Power Button"
           "Sleep Button"
           "Lid Switch"
+          ${corneDevices}
         )
       '';
       config = ''

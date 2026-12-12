@@ -49,6 +49,12 @@ with theme;
     bind -n WheelUpPane if-shell -F -t = "#{mouse_any_flag}" "send-keys -M" "if -Ft= '#{pane_in_mode}' 'send-keys -M' 'select-pane -t=; copy-mode -e; send-keys -M'"
     bind -n WheelDownPane select-pane -t= \; send-keys -M
 
+    # roller mouse support for scrolling, ignore default
+    bind -n M-WheelUpPane if-shell -F -t = "#{mouse_any_flag}" "send-keys -M" "if -Ft= '#{pane_in_mode}' 'send-keys -M' 'select-pane -t=; copy-mode -e; send-keys -M'"
+    bind -n M-WheelDownPane select-pane -t= \; send-keys -M
+    bind -T copy-mode-vi M-WheelUpPane select-pane \; send-keys -X -N 5 scroll-up
+    bind -T copy-mode-vi M-WheelDownPane select-pane \; send-keys -X -N 5 scroll-down
+
     # Display
     set -g base-index 1
     set -g pane-base-index 1

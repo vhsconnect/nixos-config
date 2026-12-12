@@ -235,14 +235,18 @@ let
         # one folder out from the repo root: ../<repo>-pr-<number>
         set -l wt (dirname $repo_root)/$repo-pr-$number
 
+        git fetch origin $branch
+        or return 1
+
         if not test -d $wt
-            git fetch origin $branch
-            or return 1
-            git worktree add -b pr-$number $wt origin/$branch
+            git worktree add -B pr-$number $wt origin/$branch
             or return 1
         end
 
         cd $wt
+        or return 1
+
+        git reset --hard origin/$branch
         or return 1
 
         set -l install (printf '%s\n' \

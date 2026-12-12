@@ -41,9 +41,9 @@ bindsym F10 exec lock
 bindsym F11 exec shotman -C -c region
 
 
-# mouse buttons
-bindsym --whole-window $mod+button4 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+
-bindsym --whole-window $mod+button5 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-
+# alt + scroll , volume
+# bindsym --whole-window $mod+button4 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+
+# bindsym --whole-window $mod+button5 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-
 
 # Drag floating windows by holding down $mod and left mouse button.
 # Resize them with right mouse button + $mod.
