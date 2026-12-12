@@ -28,6 +28,21 @@ let
 
     };
   };
+  gitea = {
+    gitea = {
+      enable = true;
+      host = user.ip;
+      port = 3340;
+      domain = user.giteaDomain;
+      stateDir = "/var/lib/gitea";
+      openFirewall = true;
+      allowRegistration = false;
+      ssh = {
+        builtinServer = false;
+        port = 2222;
+      };
+    };
+  };
 in
 {
   inherit system;
@@ -52,6 +67,9 @@ in
 
     ../modules/radio/bbrf.nix
     bbrf
+
+    ../modules/gitea.nix
+    gitea
 
     (
       { config, ... }:

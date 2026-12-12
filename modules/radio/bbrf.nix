@@ -165,6 +165,7 @@ in
         enable = cfg.withNginxProxy;
         virtualHosts = {
           localhost = {
+            default = true;
             forceSSL = false;
             enableACME = false;
             locations."/" = {

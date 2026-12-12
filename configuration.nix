@@ -88,6 +88,8 @@ with pkgs;
     useDHCP = false;
     networkmanager.enable = true;
 
+    hosts.${otherHosts.mpu4.ip} = [ otherHosts.mpu4.giteaDomain ];
+
     extraHosts =
       if user.isWorkComputer then
         let

@@ -57,6 +57,7 @@ with builtins;
 
       #misc
       gh
+      gitea-cli
 
       # language servers
       bash-language-server
