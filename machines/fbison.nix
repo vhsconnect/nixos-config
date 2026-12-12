@@ -104,11 +104,13 @@ in
           enable = false;
         };
 
-        # gaming
         environment.systemPackages = with pkgs; [
+          # gaming
           lutris
           winetricks
           protonup-qt
+
+          inputs.y3m.packages.${stdenv.hostPlatform.system}.default
         ];
 
       }

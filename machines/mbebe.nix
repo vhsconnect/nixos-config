@@ -61,11 +61,15 @@ in
     bbrf
 
     (
-      { ... }:
+      { pkgs, ... }:
       {
         imports = [
 
           (../. + "/hardware/${user.host}" + "/hardware-configuration.nix")
+        ];
+
+        environment.systemPackages = [
+          inputs.y3m.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
 
         services.github-notify = {
