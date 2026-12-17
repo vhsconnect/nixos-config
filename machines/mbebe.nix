@@ -48,6 +48,7 @@ in
     ../modules/radio/bbrf.nix
     ../modules/githubNotify.nix
     ../modules/nethogs.nix
+    ../modules/y3m.nix
     ../systemConfiguration/docker.nix
     #../systemConfiguration/printing.nix
     ../systemConfiguration/syncthing/syncthing.nix
@@ -68,9 +69,7 @@ in
           (../. + "/hardware/${user.host}" + "/hardware-configuration.nix")
         ];
 
-        environment.systemPackages = [
-          inputs.y3m.packages.${pkgs.stdenv.hostPlatform.system}.default
-        ];
+        services.y3m.enable = true;
 
         services.github-notify = {
           enable = true;

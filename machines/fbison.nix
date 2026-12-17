@@ -56,6 +56,7 @@ in
     ../configuration.nix
     ../modules/dlProcess.nix
     ../modules/nethogs.nix
+    ../modules/y3m.nix
 
     ../modules/githubNotify.nix
     ../modules/icecast.nix
@@ -109,9 +110,9 @@ in
           lutris
           winetricks
           protonup-qt
-
-          inputs.y3m.packages.${stdenv.hostPlatform.system}.default
         ];
+
+        services.y3m.enable = true;
 
       }
     )
