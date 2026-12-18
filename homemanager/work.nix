@@ -14,12 +14,16 @@
     };
     overlays = import ./overlays.nix inputs stdenv.hostPlatform.system;
   };
-  imports = _imports;
+  imports = _imports ++ [ ./modules/direnv.nix ];
+
+  services.home-manager.autoExpire = {
+    enable = true;
+    timestamp = "-7 days";
+    frequency = "weekly";
+  };
 
   ######## programs ########
   programs.home-manager.enable = true;
-  programs.direnv.enable = true;
-  programs.direnv.nix-direnv.enable = false;
   programs.autojump = {
     enable = true;
     enableZshIntegration = true;

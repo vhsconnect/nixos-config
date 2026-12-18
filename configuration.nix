@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   user,
   otherHosts,
@@ -31,6 +32,7 @@ with pkgs;
     };
     gc = {
       automatic = true;
+      dates = "monthly";
       options = "--delete-older-than 7d";
     };
     settings = {
@@ -292,6 +294,14 @@ with pkgs;
   #   TimeoutSec=10s
   # '';
   systemd.settings.Manager.RuntimeWatchdogSec = "20s";
+
+  systemd.services.nix-prune-generations = {
+    description = "Delete NixOS system generations older than 7 days";
+    serviceConfig.Type = "oneshot";
+    script = "${config.nix.package}/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations 7d";
+    startAt = "weekly";
+  };
+  systemd.timers.nix-prune-generations.timerConfig.Persistent = true;
 
   # systemd.additionalUpstreamSystemUnits = [ "debug-shell.service" ];
 

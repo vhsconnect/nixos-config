@@ -49,6 +49,7 @@ in
     ../modules/githubNotify.nix
     ../modules/nethogs.nix
     ../modules/y3m.nix
+    ../modules/agentSessions.nix
     ../systemConfiguration/docker.nix
     #../systemConfiguration/printing.nix
     ../systemConfiguration/syncthing/syncthing.nix
@@ -70,6 +71,11 @@ in
         ];
 
         services.y3m.enable = true;
+
+        services.agent-sessions-save = {
+          enable = true;
+          user = "vhs";
+        };
 
         services.github-notify = {
           enable = true;

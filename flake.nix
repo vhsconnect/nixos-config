@@ -53,8 +53,6 @@
 
         mpu3b = inputs.nixpkgs.lib.nixosSystem (import ./machines/mpu3b.nix inputs);
 
-        mbt = inputs.nixpkgs.lib.nixosSystem (import ./machines/mbt.nix inputs);
-
         mpu4 = inputs.nixpkgs.lib.nixosSystem (import ./machines/mpu4.nix inputs);
 
         mbison = inputs.nixpkgs.lib.nixosSystem (import ./machines/mbison.nix inputs);

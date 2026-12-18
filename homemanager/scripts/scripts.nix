@@ -397,6 +397,8 @@ let
     find . -depth -name "*,*" -execdir ${pkgs.rename}/bin/rename "s/\\,//g" "{}" \;
 
   '';
+  agent-sessions = import ./agent-sessions.nix { inherit pkgs; };
+
   bootstrap-config = pkgs.writers.writeFishBin "__bootstrap-config" ''
     # prompts for user, gpg keys, path for ssh, path for config
 
@@ -517,6 +519,7 @@ in
     cleanfilenames
     _dl-process
     bootstrap-config
+    agent-sessions
     volume
     lock
   ];

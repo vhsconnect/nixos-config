@@ -11,7 +11,7 @@
     };
     overlays = import ./overlays.nix inputs system;
   };
-  imports = _imports;
+  imports = _imports ++ [ ./modules/direnv.nix ];
 
   ######## programs ########
   programs.home-manager.enable = true;
@@ -26,8 +26,6 @@
       "--color=bg+:#3B4252,bg:#2E3440,spinner:#81A1C1,hl:#616E88,fg:#D8DEE9,header:#616E88,info:#81A1C1,pointer:#81A1C1,marker:#81A1C1,fg+:#D8DEE9,prompt:#81A1C1,hl+:#81A1C1"
     ];
   };
-  programs.direnv.enable = true;
-  programs.direnv.nix-direnv.enable = false;
   programs.autojump = {
     enable = true;
     enableZshIntegration = true;
