@@ -75,6 +75,12 @@ let
 
   move = pkgs.writeScriptBin "exe" nav-script;
 
+  # nav-v2 is a variant of nav-script above (which is left untouched).
+  # Same interface, but mod+j/k can step into ONE empty workspace past the
+  # last populated one (never chains further), and mod+shift+j/k can drop
+  # a window onto that empty workspace.
+  nav-v2 = pkgs.writeScriptBin "nav-v2" (builtins.readFile ./nav-v2.sh);
+
   # rc-rofi is a tree (script + actions/ + lib/) that locates its actions at runtime
   # via readlink -f, so we package the whole dir and force the exec bit git may drop.
   rc-rofi = pkgs.runCommand "rc-rofi" { } ''
@@ -139,8 +145,8 @@ in
 
           # Move your focus around
           bindsym $mod+$left focus left
-          bindsym $mod+$down exec "${move}/bin/exe focus down 1"
-          bindsym $mod+$up exec "${move}/bin/exe focus up 0"
+          bindsym $mod+$down exec "${nav-v2}/bin/nav-v2 focus down 1"
+          bindsym $mod+$up exec "${nav-v2}/bin/nav-v2 focus up 0"
           bindsym $mod+$right focus right
           # Or use $mod+[up|down|left|right]
           bindsym $mod+Left focus left
@@ -153,8 +159,8 @@ in
           bindsym $mod+Shift+$right move right
 
           # Move the focused window across workspaces
-          bindsym $mod+Shift+$down exec "${move}/bin/exe move down 1"
-          bindsym $mod+Shift+$up exec "${move}/bin/exe move up 0"
+          bindsym $mod+Shift+$down exec "${nav-v2}/bin/nav-v2 move down 1"
+          bindsym $mod+Shift+$up exec "${nav-v2}/bin/nav-v2 move up 0"
 
           # Ditto, with arrow keys
           bindsym $mod+Shift+Left move left
