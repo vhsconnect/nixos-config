@@ -9,6 +9,7 @@
 with builtins;
 with pkgs;
 {
+  imports = [ ./modules/network.nix ];
 
   nixpkgs.config = {
     allowUnfree = true;
@@ -108,24 +109,8 @@ with pkgs;
       else
         "";
 
-    firewall = {
-      allowedTCPPorts = [
-        9000
-        3000
-        3333
-        3307
-        8080
-        8050
-        8082
-        8100
-        3600
-        3333
-        3331
-        4369
-        4882
-      ];
-      checkReversePath = false;
-    };
+    firewall.allowedTCPPorts = user.openTCPPorts;
+    firewall.checkReversePath = false;
 
   };
 
@@ -286,6 +271,8 @@ with pkgs;
   };
 
   services.openssh.enable = user.enableSSH;
+  # sops-nix decrypts with the ssh host key, so keep it when sshd is disabled
+  services.openssh.generateHostKeys = true;
   services.openssh.settings.X11Forwarding = true;
 
   # systemd.settings.Manager = ''

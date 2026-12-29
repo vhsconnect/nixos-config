@@ -50,6 +50,7 @@ in
     ../modules/nethogs.nix
     ../modules/y3m.nix
     ../modules/agentSessions.nix
+    ../modules/publicWifi.nix
     ../systemConfiguration/docker.nix
     #../systemConfiguration/printing.nix
     ../systemConfiguration/syncthing/syncthing.nix

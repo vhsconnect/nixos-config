@@ -127,6 +127,7 @@ in
 
       text = builtins.concatStringsSep "\n" [
         (builtins.readFile ../sway/config)
+        (import ../sway/swayHacks.nix)
         (if user.host == "mbison" then "workspace 10 output DP-2" else "")
         #
         ''
