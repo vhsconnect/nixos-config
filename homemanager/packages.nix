@@ -48,6 +48,9 @@ with builtins;
       yt-dlp
       scdl
 
+      #sql
+      litecli
+
       #utils
       zip
       lf

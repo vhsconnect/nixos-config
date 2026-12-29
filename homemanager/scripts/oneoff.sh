@@ -12,6 +12,11 @@ PACK=(calibre
 	gimp
 	inkscape
 	imagemagick
+	datagrip
+	k9s
+	awscli2
+	thunderbird
+	insomnia
 	bruno
 	krita
 	minder
