@@ -292,6 +292,17 @@ with pkgs;
   };
   systemd.timers.nix-prune-generations.timerConfig.Persistent = true;
 
+  services.earlyoom = {
+    enable = true;
+    freeMemThreshold = 5; # % of RAM still available
+    freeSwapThreshold = 60; # % of swap still free -> acts once >= 40% (2.4 GB) is in use
+    enableNotifications = true;
+    extraArgs = [
+      "--prefer"
+      "^(Isolated Web Co|Web Content)$"
+    ];
+  };
+
   # systemd.additionalUpstreamSystemUnits = [ "debug-shell.service" ];
 
   programs.steam = {
