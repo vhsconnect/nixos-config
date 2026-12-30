@@ -39,10 +39,6 @@ with builtins;
       #bash
       shellcheck
 
-      #git
-      diff-so-fancy
-      tig
-
       #audio/video
       ffmpeg
       yt-dlp
@@ -53,7 +49,7 @@ with builtins;
 
       #utils
       zip
-      lf
+      unzip
       killall
       tree
       ripgrep

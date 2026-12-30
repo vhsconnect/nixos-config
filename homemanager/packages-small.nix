@@ -1,5 +1,5 @@
 { pkgs, ... }:
-{
+rec {
   tiny = with pkgs; [
     # guiPackages
     alacritty
@@ -35,53 +35,25 @@
 
   ];
 
-  essential = with pkgs; [
-    # themePackages
-    xfce4-icon-theme
-    # guiPackages
-    signal-desktop
-    alacritty
-    evince
-    gedit
-    nautilus
-    # display
-    signal-desktop
-    # x11
-    arandr
-    wdisplays
-    xwallpaper
-    libnotify
-    # hardware mgmt
-    acpi
-    # applets
-    networkmanagerapplet
-    #packages
-    coreutils
-    #audio
-    jamesdsp
-    # fonts
-    nerd-fonts.hack
-    # utils
-    eza
-    silver-searcher-ng
-    fd
-    sd # find alternative
-    lsof
-    tmux
-    jq
-    tree
-    bat
-    magic-wormhole-rs
-    inotify-tools
-    typescript-language-server
-    # shell
-    fish
-    # lang
-    babashka
-    # lsp / formatters
-    nixfmt
-    # android
-    android-tools
-  ];
+  essential =
+    tiny
+    ++ (with pkgs; [
+      # themePackages
+      xfce4-icon-theme
+      # guiPackages
+      signal-desktop
+      # display
+      signal-desktop
+      # x11
+      arandr
+      #audio
+      jamesdsp
+      # utils
+      sd # find alternative
+      tmux
+      typescript-language-server
+      # lang
+      babashka
+    ]);
 
 }

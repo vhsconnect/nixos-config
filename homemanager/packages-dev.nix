@@ -13,9 +13,6 @@
     prettier
     git-absorb
 
-    # claude push to speak dep
-    sox
-
   ];
 
 }

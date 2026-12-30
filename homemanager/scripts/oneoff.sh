@@ -44,6 +44,10 @@ PACK=(calibre
 	zoom-us
 	zeal
 	helix
+	lf
+	diff-so-fancy
+	tig
+	nettools
 	bundler
 	bundix
 	newsboat
