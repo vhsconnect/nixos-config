@@ -6,7 +6,7 @@
     fennel-ls
     clojure-lsp
     gleam
-    erlang_28
+    beam28Packages.erlang
     dart
     sqlite
     duckdb

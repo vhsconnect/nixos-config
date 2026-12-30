@@ -112,6 +112,11 @@ in
         };
         service.DISABLE_REGISTRATION = !cfg.allowRegistration;
         session.COOKIE_SECURE = false;
+        # Chroma has no LFE lexer; map .lfe to Common Lisp (linguist highlights
+        # LFE as source.lisp too). Covers file view, diff and blame.
+        "highlight.mapping" = {
+          ".lfe" = "Common Lisp";
+        };
       };
     };
 

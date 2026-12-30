@@ -19,8 +19,8 @@
     enable = true;
     enableZshIntegration = true;
     defaultCommand = "fd . --hidden";
-    changeDirWidgetCommand = "fd --type d --hidden --no-ignore";
-    changeDirWidgetOptions = [
+    changeDirWidget.command = "fd --type d --hidden --no-ignore";
+    changeDirWidget.options = [
       "--preview 'tree -C {} | head -500'"
       "--border"
       "--color=bg+:#3B4252,bg:#2E3440,spinner:#81A1C1,hl:#616E88,fg:#D8DEE9,header:#616E88,info:#81A1C1,pointer:#81A1C1,marker:#81A1C1,fg+:#D8DEE9,prompt:#81A1C1,hl+:#81A1C1"

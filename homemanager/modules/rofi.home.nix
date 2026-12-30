@@ -8,14 +8,12 @@
 {
   programs.rofi = {
     enable = true;
-    terminal = if user.usei3 then "${pkgs.xterm}/bin/xterm" else "${pkgs.foot}/bin/foot";
     package = pkgs.rofi.override {
       plugins = [
         pkgs.rofi-calc
         pkgs.rofi-emoji
       ];
     };
-    font = "${user.font} Medium 14";
     theme =
       let
         mkLitteral = config.lib.formats.rasi.mkLiteral;
@@ -79,7 +77,9 @@
         };
       };
 
-    extraConfig = {
+    settings = {
+      font = "${user.font} Medium 14";
+      terminal = if user.usei3 then "${pkgs.xterm}/bin/xterm" else "${pkgs.foot}/bin/foot";
       max-history-size = 4;
       show-icons = false;
       modi = "drun,emoji,ssh";

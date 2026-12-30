@@ -109,7 +109,7 @@ in
                 password = cfg.password;
               };
 
-              extraConf =
+              extraConfig =
                 let
                   mounts = (
                     lib.concatStringsSep "\n" (
